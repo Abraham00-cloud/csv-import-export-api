@@ -41,17 +41,37 @@ This project serves as the technical submission for the **Junior Java Backend En
 | `GET` | `/api/v1/students` | Get a paginated list of students |
 | `GET` | `/api/v1/students/{id}` | Retrieve a specific student by ID |
 
+
 ---
 
-## 🛡️ Data Validation & Error Handling
+## 🛠️ Build and Run
 
-The system ensures only "clean" data is persisted. For example, emails must be valid and unique, and ages must be positive integers. 
+To get the application up and running locally, follow these steps:
 
-### Standardized Error Format:
+1. **Build the project:**
+   Use the Maven wrapper to clean and build the application:
+   ```bash
+   mvn clean install
+
+---
+
+## 🔍 Explore the API
+
+Once the application is successfully running, you can interact with the endpoints and view the documentation directly through the integrated Swagger UI.
+
+### 📖 Interactive Documentation
+* **Swagger UI:** [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html)
+  
+The Swagger interface allows you to:
+* **Test Endpoints:** Execute `GET`, `POST`, and `DELETE` requests in real-time.
+* **CSV Import:** Upload your `.csv` files directly to test the bulk import functionality.
+* **Schema Inspection:** View the `ImportSummaryDto` and `StudentResponseDto` models.
+
+### 🗄️ Database Console
+* **H2 Console:** [http://localhost:8080/h2-console](http://localhost:8080/h2-console)
+  * **JDBC URL:** `jdbc:h2:mem:studentdb`
+  * **User Name:** `user`
+  * **Password:** `pinpasser123`
 ```json
-{
-  "path": "/api/v1/students/import",
-  "status": 409,
-  "message": "Email abraham@example.com already exists",
-  "timestamp": "2026-04-28T13:39:13"
-}
+
+
